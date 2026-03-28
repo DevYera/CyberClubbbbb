@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER ZONE — Компьютерный Клуб</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #E8001C;
+    --red-dark: #9B0013;
+    --red-glow: rgba(232,0,28,0.5);
+    --black: #000000;
+    --black-deep: #050505;
+    --gray-dark: #0d0d0d;
+    --gray-mid: #141414;
+    --gray-light: #2a2a2a;
+    --gold: #FFB800;
+    --cyan: #00E5FF;
+    --white: #F0F0F0;
+    --white-dim: rgba(240,240,240,0.55);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black-deep);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.07) 2px, rgba(0,0,0,0.07) 4px);
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 68px;
+    background: rgba(0,0,0,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(232,0,28,0.25);
+  }
+  .nav-logo {
+    font-family: 'Orbitron', sans-serif; font-weight: 900;
+    font-size: 1.3rem; letter-spacing: 5px; color: var(--white);
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-family: 'Rajdhani', sans-serif; font-weight: 600;
+    font-size: 0.85rem; letter-spacing: 2.5px; color: var(--white-dim);
+    text-decoration: none; text-transform: uppercase; transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--red); transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* HERO */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 65%, rgba(232,0,28,0.13) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 80% 15%, rgba(0,229,255,0.035) 0%, transparent 60%),
+      linear-gradient(180deg, #000 0%, #070000 60%, #000 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(232,0,28,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,0,28,0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+    transform: perspective(900px) rotateX(18deg) scale(1.3);
+    transform-origin: bottom center;
+    mask-image: linear-gradient(to top, black 15%, transparent 75%);
+  }
+  .hero-content { position: relative; z-index: 2; padding: 0 24px; }
+  .hero-badge {
+    display: inline-block;
+    font-family: 'Orbitron', sans-serif; font-size: 0.62rem;
+    letter-spacing: 5px; color: var(--red);
+    border: 1px solid var(--red-dark); padding: 6px 20px;
+    margin-bottom: 36px; text-transform: uppercase;
+    animation: pulse-border 2.5s infinite;
+  }
+  @keyframes pulse-border {
+    0%, 100% { border-color: var(--red-dark); box-shadow: 0 0 0 rgba(232,0,28,0); }
+    50% { border-color: var(--red); box-shadow: 0 0 18px rgba(232,0,28,0.35); }
+  }
+  .logo-shield { width: 170px; height: 190px; margin: 0 auto 28px; }
+  .logo-shield svg {
+    width: 100%; height: 100%;
+    filter: drop-shadow(0 0 18px rgba(232,0,28,0.55));
+    animation: logo-glow 3s ease-in-out infinite;
+  }
+  @keyframes logo-glow {
+    0%, 100% { filter: drop-shadow(0 0 14px rgba(232,0,28,0.45)); }
+    50% { filter: drop-shadow(0 0 36px rgba(232,0,28,0.9)) drop-shadow(0 0 80px rgba(232,0,28,0.25)); }
+  }
+  .hero-title {
+    font-family: 'Orbitron', sans-serif; font-weight: 900;
+    font-size: clamp(2.8rem, 9vw, 6.5rem);
+    line-height: 0.88; letter-spacing: 7px; text-transform: uppercase;
+    color: var(--white); text-shadow: 0 0 50px rgba(232,0,28,0.25);
+    animation: flicker 9s infinite;
+  }
+  .hero-title .accent { color: var(--red); }
+  @keyframes flicker {
+    0%, 94%, 96.5%, 100% { opacity: 1; }
+    95%, 96% { opacity: 0.82; }
+  }
+  .hero-sub {
+    font-family: 'Rajdhani', sans-serif; font-size: clamp(0.85rem, 2vw, 1.05rem);
+    letter-spacing: 7px; color: var(--white-dim); text-transform: uppercase;
+    margin-top: 18px; margin-bottom: 50px;
+  }
+  .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: 'Orbitron', sans-serif; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; padding: 15px 38px;
+    background: var(--red); color: var(--white); border: none; cursor: pointer;
+    text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.25s; position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+    transition: left 0.4s;
+  }
+  .btn-primary:hover::before { left: 100%; }
+  .btn-primary:hover { background: #ff0020; box-shadow: 0 0 32px rgba(232,0,28,0.55); }
+  .btn-outline {
+    font-family: 'Orbitron', sans-serif; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; padding: 14px 38px;
+    background: transparent; color: var(--white);
+    border: 1px solid rgba(240,240,240,0.28); cursor: pointer; text-decoration: none;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { border-color: var(--white); box-shadow: 0 0 22px rgba(240,240,240,0.08); }
+  .scroll-hint {
+    position: absolute; bottom: 38px; left: 50%; transform: translateX(-50%);
+    z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0.35; animation: bounce 2.2s infinite;
+  }
+  .scroll-hint span { font-size: 0.6rem; letter-spacing: 4px; text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 52px; background: linear-gradient(to bottom, transparent, var(--white)); }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(9px); }
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 48px; }
+  .section-label {
+    font-family: 'Orbitron', sans-serif; font-size: 0.62rem;
+    letter-spacing: 5px; color: var(--red); text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4.2rem);
+    letter-spacing: 3px; line-height: 1; margin-bottom: 16px;
+  }
+  .section-title .dim { color: rgba(240,240,240,0.18); }
+  .divider {
+    width: 56px; height: 2px; background: var(--red); margin-bottom: 60px;
+    position: relative;
+  }
+  .divider::after {
+    content: ''; position: absolute; right: -18px; top: -3px;
+    width: 8px; height: 8px; border: 2px solid var(--red);
+  }
+
+  /* MARQUEE */
+  #features { background: var(--red); padding: 0; overflow: hidden; }
+  .features-inner {
+    display: flex; animation: marquee 22s linear infinite; white-space: nowrap;
+  }
+  .feature-item {
+    display: flex; align-items: center; gap: 14px; padding: 18px 38px;
+    font-family: 'Orbitron', sans-serif; font-size: 0.68rem; letter-spacing: 3px;
+    text-transform: uppercase; color: rgba(255,255,255,0.92);
+    border-right: 1px solid rgba(255,255,255,0.18); flex-shrink: 0;
+  }
+  .feature-dot { width: 5px; height: 5px; background: white; border-radius: 50%; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* PRICE */
+  #price { background: var(--gray-dark); position: relative; overflow: hidden; }
+  #price::before {
+    content: ''; position: absolute; top: -80px; right: -80px;
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(232,0,28,0.055) 0%, transparent 70%);
+  }
+  .price-container { max-width: 1200px; margin: 0 auto; }
+  .price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .price-card {
+    background: var(--gray-mid); border: 1px solid rgba(255,255,255,0.04);
+    position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .price-card:hover { transform: translateY(-5px); box-shadow: 0 24px 64px rgba(0,0,0,0.55); }
+  .price-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--red);
+  }
+  .price-card.vip::before { background: linear-gradient(90deg, var(--gold), #FF8C00); }
+  .price-card.vip { border-color: rgba(255,184,0,0.08); }
+  .price-header {
+    padding: 30px 34px 22px; border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .price-zone-icon {
+    width: 46px; height: 46px; display: flex; align-items: center; justify-content: center;
+    background: rgba(232,0,28,0.08); border: 1px solid rgba(232,0,28,0.18);
+  }
+  .price-card.vip .price-zone-icon {
+    background: rgba(255,184,0,0.07); border-color: rgba(255,184,0,0.2);
+  }
+  .price-zone-name {
+    font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 1.1rem; letter-spacing: 2.5px;
+  }
+  .price-card.vip .price-zone-name { color: var(--gold); }
+  .price-zone-desc { font-size: 0.78rem; letter-spacing: 1.5px; color: var(--white-dim); margin-top: 3px; }
+  .price-body { padding: 22px 34px 34px; }
+  .price-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .price-row:last-child { border-bottom: none; }
+  .price-name { font-weight: 600; font-size: 1rem; letter-spacing: 0.8px; }
+  .price-name .price-tag {
+    display: block; font-size: 0.72rem; color: var(--white-dim);
+    letter-spacing: 1.5px; margin-top: 2px; font-weight: 400;
+  }
+  .price-value {
+    font-family: 'Orbitron', sans-serif; font-size: 1.1rem; font-weight: 700;
+    color: var(--red); white-space: nowrap;
+  }
+  .price-card.vip .price-value { color: var(--gold); }
+  .price-unit { font-family: 'Rajdhani', sans-serif; font-size: 0.75rem; color: var(--white-dim); font-weight: 400; margin-left: 3px; }
+  .highlight-row {
+    background: rgba(232,0,28,0.04); margin: 0 -34px;
+    padding: 13px 34px; border-left: 2px solid var(--red);
+  }
+  .price-card.vip .highlight-row { background: rgba(255,184,0,0.04); border-left-color: var(--gold); }
+
+  /* DEVICES */
+  #devices { background: var(--black-deep); }
+  .devices-container { max-width: 1200px; margin: 0 auto; }
+  .devices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .device-card {
+    background: var(--gray-mid); border: 1px solid rgba(255,255,255,0.04);
+    padding: 34px; position: relative; overflow: hidden; transition: border-color 0.3s;
+  }
+  .device-card:hover { border-color: rgba(232,0,28,0.28); }
+  .device-card.vip:hover { border-color: rgba(255,184,0,0.28); }
+  .device-card::after {
+    content: attr(data-zone); position: absolute; bottom: -16px; right: 16px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 5.5rem; letter-spacing: 4px;
+    color: rgba(255,255,255,0.018); pointer-events: none;
+  }
+  .device-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 26px; padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.055);
+  }
+  .device-zone-badge {
+    font-family: 'Orbitron', sans-serif; font-size: 0.62rem;
+    letter-spacing: 3px; padding: 5px 12px; text-transform: uppercase;
+  }
+  .device-card:not(.vip) .device-zone-badge {
+    background: rgba(232,0,28,0.08); border: 1px solid rgba(232,0,28,0.28); color: var(--red);
+  }
+  .device-card.vip .device-zone-badge {
+    background: rgba(255,184,0,0.07); border: 1px solid rgba(255,184,0,0.28); color: var(--gold);
+  }
+  .device-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+  .device-item:last-child { border-bottom: none; }
+  .device-icon {
+    width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px; color: var(--red);
+  }
+  .device-card.vip .device-icon { color: var(--gold); }
+  .device-name { font-weight: 600; font-size: 1rem; letter-spacing: 0.5px; line-height: 1.3; }
+  .device-category { font-size: 0.73rem; letter-spacing: 2px; color: var(--white-dim); text-transform: uppercase; margin-top: 2px; }
+
+  /* HOURS */
+  #hours { background: var(--gray-dark); }
+  .hours-container { max-width: 900px; margin: 0 auto; }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .hours-card {
+    background: var(--gray-mid); border: 1px solid rgba(255,255,255,0.04);
+    padding: 26px 30px; display: flex; align-items: center; gap: 18px;
+    transition: border-color 0.3s;
+  }
+  .hours-card:hover { border-color: rgba(232,0,28,0.2); }
+  .hours-icon-wrap {
+    width: 52px; height: 52px; background: rgba(232,0,28,0.07);
+    border: 1px solid rgba(232,0,28,0.18);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .hours-time { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 1.25rem; color: var(--red); letter-spacing: 2px; }
+  .hours-label { font-size: 0.78rem; letter-spacing: 2px; color: var(--white-dim); text-transform: uppercase; margin-top: 4px; }
+  .open-badge {
+    margin-left: auto; background: rgba(0,255,100,0.08); border: 1px solid rgba(0,255,100,0.25);
+    color: #00FF64; font-family: 'Orbitron', sans-serif; font-size: 0.58rem;
+    letter-spacing: 2px; padding: 5px 12px; text-transform: uppercase;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--black-deep); position: relative; overflow: hidden; }
+  #contact::before {
+    content: ''; position: absolute; bottom: -160px; left: 50%; transform: translateX(-50%);
+    width: 650px; height: 320px;
+    background: radial-gradient(ellipse, rgba(232,0,28,0.07) 0%, transparent 70%);
+  }
+  .contact-container { max-width: 860px; margin: 0 auto; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+  .contact-card {
+    background: var(--gray-mid); border: 1px solid rgba(255,255,255,0.04);
+    padding: 30px 24px; text-align: center; transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .contact-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; background: var(--red); transform: scaleX(0); transition: transform 0.3s;
+  }
+  .contact-card:hover::before { transform: scaleX(1); }
+  .contact-card:hover { transform: translateY(-5px); }
+  .contact-card svg { width: 30px; height: 30px; color: var(--red); margin-bottom: 16px; }
+  .contact-label {
+    font-family: 'Orbitron', sans-serif; font-size: 0.6rem;
+    letter-spacing: 3px; color: var(--white-dim); text-transform: uppercase; margin-bottom: 8px;
+  }
+  .contact-value { font-weight: 600; font-size: 0.95rem; letter-spacing: 1px; }
+
+  /* FOOTER */
+  footer {
+    background: #000; border-top: 1px solid rgba(232,0,28,0.18);
+    padding: 28px 48px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Orbitron', sans-serif; font-weight: 900;
+    font-size: 0.95rem; letter-spacing: 4px; color: rgba(240,240,240,0.25);
+  }
+  .footer-logo span { color: rgba(232,0,28,0.6); }
+  .footer-copy { font-size: 0.72rem; letter-spacing: 2px; color: rgba(240,240,240,0.18); }
+
+  /* Animations */
+  .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 70px 20px; }
+    .price-grid, .devices-grid, .hours-grid, .contact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">CYBER<span>ZONE</span></div>
+  <ul class="nav-links">
+    <li><a href="#price">Прайс</a></li>
+    <li><a href="#devices">Девайсы</a></li>
+    <li><a href="#hours">Режим</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Компьютерный Клуб · Алматы</div>
+    <div class="logo-shield">
+      <svg viewBox="0 0 180 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M90 8 L168 40 L168 104 C168 150 90 194 90 194 C90 194 12 150 12 104 L12 40 Z" fill="#0a0000" stroke="#E8001C" stroke-width="2.5"/>
+        <path d="M90 22 L154 50 L154 102 C154 138 90 178 90 178 C90 178 26 138 26 102 L26 50 Z" fill="none" stroke="rgba(232,0,28,0.25)" stroke-width="1"/>
+        <!-- Stylized C+Z emblem -->
+        <path d="M115 70 C115 70 76 58 63 76 C53 90 53 112 63 126 C76 144 115 132 115 132" stroke="#E8001C" stroke-width="8" stroke-linecap="square" fill="none"/>
+        <path d="M70 78 L108 78 L70 122 L108 122" stroke="white" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter" fill="none" opacity="0.88"/>
+        <!-- Hex accents -->
+        <path d="M12 42 L30 42 L30 58" stroke="#E8001C" stroke-width="1.5" fill="none"/>
+        <path d="M168 42 L150 42 L150 58" stroke="#E8001C" stroke-width="1.5" fill="none"/>
+        <path d="M12 105 L26 105" stroke="#E8001C" stroke-width="1" fill="none" opacity="0.4"/>
+        <path d="M168 105 L154 105" stroke="#E8001C" stroke-width="1" fill="none" opacity="0.4"/>
+        <!-- Top gem -->
+        <path d="M80 8 L90 2 L100 8" stroke="#E8001C" stroke-width="1" fill="none" opacity="0.6"/>
+      </svg>
+    </div>
+    <h1 class="hero-title">CYBER<br><span class="accent">ZONE</span></h1>
+    <p class="hero-sub">Лучший компьютерный клуб</p>
+    <div class="hero-buttons">
+      <a href="#price" class="btn-primary">Прайс-лист</a>
+      <a href="#devices" class="btn-outline">Наши ПК</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div id="features">
+  <div class="features-inner">
+    <div class="feature-item"><span class="feature-dot"></span> 24/7 Работаем</div>
+    <div class="feature-item"><span class="feature-dot"></span> RTX 4070 Ti в VIP</div>
+    <div class="feature-item"><span class="feature-dot"></span> 360 Hz Мониторы</div>
+    <div class="feature-item"><span class="feature-dot"></span> Быстрый Интернет</div>
+    <div class="feature-item"><span class="feature-dot"></span> HyperX Гарнитуры</div>
+    <div class="feature-item"><span class="feature-dot"></span> Ночные Пакеты</div>
+    <div class="feature-item"><span class="feature-dot"></span> 2 Зоны на выбор</div>
+    <div class="feature-item"><span class="feature-dot"></span> Утренние Акции</div>
+    <div class="feature-item"><span class="feature-dot"></span> 24/7 Работаем</div>
+    <div class="feature-item"><span class="feature-dot"></span> RTX 4070 Ti в VIP</div>
+    <div class="feature-item"><span class="feature-dot"></span> 360 Hz Мониторы</div>
+    <div class="feature-item"><span class="feature-dot"></span> Быстрый Интернет</div>
+    <div class="feature-item"><span class="feature-dot"></span> HyperX Гарнитуры</div>
+    <div class="feature-item"><span class="feature-dot"></span> Ночные Пакеты</div>
+    <div class="feature-item"><span class="feature-dot"></span> 2 Зоны на выбор</div>
+    <div class="feature-item"><span class="feature-dot"></span> Утренние Акции</div>
+  </div>
+</div>
+
+<!-- PRICE -->
+<section id="price">
+  <div class="price-container">
+    <div class="fade-up">
+      <p class="section-label">// 01 — Тарифы</p>
+      <h2 class="section-title">ПРАЙС<span class="dim">-ЛИСТ</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="price-grid fade-up">
+      <!-- STANDARD -->
+      <div class="price-card">
+        <div class="price-header">
+          <div class="price-zone-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8001C" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="1"/><path d="M8 21h8M12 17v4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="price-zone-name">STANDART ZONE</div>
+            <div class="price-zone-desc">RTX 3060 Ti / 4060 Ti · 280 Hz</div>
+          </div>
+        </div>
+        <div class="price-body">
+          <div class="price-row">
+            <div class="price-name">1 Час<span class="price-tag">Разовый визит</span></div>
+            <div class="price-value">700<span class="price-unit">₸</span></div>
+          </div>
+          <div class="price-row">
+            <div class="price-name">Пакет 2+1<span class="price-tag">Плати за 2 — играй 3 часа</span></div>
+            <div class="price-value">1 400<span class="price-unit">₸</span></div>
+          </div>
+          <div class="price-row">
+            <div class="price-name">Пакет 3+2<span class="price-tag">Плати за 3 — играй 5 часов</span></div>
+            <div class="price-value">2 200<span class="price-unit">₸</span></div>
+          </div>
+          <div class="price-row highlight-row">
+            <div class="price-name">☀ Пакет «УТРО»<span class="price-tag">08:00 — 12:00</span></div>
+            <div class="price-value">800<span class="price-unit">₸</span></div>
+          </div>
+          <div class="price-row highlight-row" style="margin-top:6px; border-top:1px solid rgba(232,0,28,0.07);">
+            <div class="price-name">🌙 Пакет «НОЧЬ»<span class="price-tag">22:00 — 08:00</span></div>
+            <div class="price-value">2 800<span class="price-unit">₸</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- VIP -->
+      <div class="price-card vip">
+        <div class="price-header">
+          <div class="price-zone-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB800" stroke-width="2">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="price-zone-name">VIP ZONE</div>
+            <div class="price-zone-desc">RTX 4070 Ti · 360 Hz · Premium</div>
+          </div>
+        </div>
+        <div class="price-body">
+          <div class="price-row">
+            <div class="price-name">1 Час<span class="price-tag">Разовый визит</span></div>
+            <div class="price-value">800<span class="price-unit">₸</span></div>
+          </div>
+          <div class="price-row">
+            <div class="price-name">Пакет 2+1<span class="price-tag">Плати за 2 — играй 3 часа</span></div>
+            <div class="price-value">1 800<span class="price-unit">₸</span></div>
+          </div>
+          <div class="price-row">
+            <div class="price-name">Пакет 3+2<span class="price-tag">Плати за 3 — играй 5 часов</span></div>
+            <div class="price-value">3 000<span class="price-unit">₸</span></div>
+          </div>
+          <div class="price-row highlight-row">
+            <div class="price-name">☀ Пакет «УТРО»<span class="price-tag">08:00 — 12:00</span></div>
+            <div class="price-value">1 200<span class="price-unit">₸</span></div>
+          </div>
+          <div class="price-row highlight-row" style="margin-top:6px; border-top:1px solid rgba(255,184,0,0.07);">
+            <div class="price-name">🌙 Пакет «НОЧЬ»<span class="price-tag">22:00 — 08:00</span></div>
+            <div class="price-value">4 000<span class="price-unit">₸</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVICES -->
+<section id="devices">
+  <div class="devices-container">
+    <div class="fade-up">
+      <p class="section-label">// 02 — Железо</p>
+      <h2 class="section-title">НАШ <span class="dim">АРСЕНАЛ</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="devices-grid fade-up">
+      <!-- STD -->
+      <div class="device-card" data-zone="STD">
+        <div class="device-header">
+          <div class="device-zone-badge">STANDART ZONE</div>
+        </div>
+        <div class="device-item">
+          <div class="device-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="13" rx="1"/><path d="M8 21h8M12 16v5"/></svg>
+          </div>
+          <div><div class="device-name">ASUS TUF GAMING 280 Hz</div><div class="device-category">Монитор</div></div>
+        </div>
+        <div class="device-item">
+          <div class="device-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="9" width="22" height="12" rx="1"/><path d="M5 5h14l2 4H3z"/></svg>
+          </div>
+          <div><div class="device-name">Intel Core i5-13400</div><div class="device-category">Процессор · 10 Ядер</div></div>
+        </div>
+        <div class="device-item">
+          <div class="device-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M6 10h2v4H6zM10 10h2v4h-2z"/></svg>
+          </div>
+          <div><div class="device-name">RTX 3060 Ti / RTX 4060 Ti</div><div class="device-category">Видеокарта NVIDIA</div></div>
+        </div>
+        <div class="device-item">
+          <div class="device-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg>
+          </div>
+          <div><div class="device-name">HyperX Cloud</div><div class="device-category">Гарнитура</div></div>
+        </div>
+        <div class="device-item">
+          <div class="device-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M3 12h3m12 0h3M12 3v3m0 12v3"/></svg>
+          </div>
+          <div><div class="device-name">HyperX Pulsefire Surge</div><div class="device-category">Мышь · RGB</div></div>
+        </div>
+        <div class="device-item">
+          <div class="device-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M8 7V5a2 2 0 0 1 4 0v2M6 7h12"/></svg>
+          </div>
+          <div><div class="device-name">Logitech G1</div><div class="device-category">Мышь · Gaming</div></div>
+        </div>
+      </div>
+      <!-- VIP -->
+      <div class="device-card vip" data-zone="VIP">
+        <div class="device-header">
+          <div class="device-zone-badge">VIP ZONE</div>
+        </div>
+        <div class="device-item">
+          <div class="device-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="13" rx="1"/><path d="M8 21h8M12 16v5"/></svg>
+          </div>
+          <div><div class="device-name">ASUS TUF GAMING 360 Hz</div><div class="device-category">Монитор · Pro Level</div></div>
+        </div>
+        <div class="device-item">
+          <div class="device-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="9" width="22" height="12" rx="1"/><path d="M5 5h14l2 4H3z"/></svg>
+          </div>
+          <div><div class="device-name">Intel Core i5-13700</div><div class="device-category">Процессор · 16 Ядер</div></div>
+        </div>
+        <div class="device-item">
+          <div class="device-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="1"/><path d="M6 10h2v4H6zM10 10h2v4h-2z"/></svg>
+          </div>
+          <div><div class="device-name">GIGABYTE RTX 4070 Ti</div><div class="device-category">Видеокарта NVIDIA · Топ</div></div>
+        </div>
+        <div class="device-item">
+          <div class="device-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="8" width="20" height="13" rx="1"/><path d="M6 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2"/><path d="M8 12h8M8 16h5"/></svg>
+          </div>
+          <div><div class="device-name">HyperX Alloy Core RGB</div><div class="device-category">Клавиатура · RGB</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section id="hours">
+  <div class="hours-container">
+    <div class="fade-up">
+      <p class="section-label">// 03 — Расписание</p>
+      <h2 class="section-title">РЕЖИМ <span class="dim">РАБОТЫ</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="hours-grid fade-up">
+      <div class="hours-card">
+        <div class="hours-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8001C" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div>
+          <div class="hours-time">24 / 7</div>
+          <div class="hours-label">Без выходных</div>
+        </div>
+        <div class="open-badge">Открыто</div>
+      </div>
+      <div class="hours-card">
+        <div class="hours-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8001C" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </div>
+        <div>
+          <div class="hours-time">08:00 – 12:00</div>
+          <div class="hours-label">Утренний пакет</div>
+        </div>
+      </div>
+      <div class="hours-card">
+        <div class="hours-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8001C" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </div>
+        <div>
+          <div class="hours-time">22:00 – 08:00</div>
+          <div class="hours-label">Ночной пакет</div>
+        </div>
+      </div>
+      <div class="hours-card">
+        <div class="hours-icon-wrap">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8001C" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div>
+          <div class="hours-time">STD + VIP</div>
+          <div class="hours-label">Обе зоны всегда доступны</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-container">
+    <div class="fade-up" style="text-align:center;">
+      <p class="section-label">// 04 — Контакты</p>
+      <h2 class="section-title">КАК НАС <span class="dim">НАЙТИ</span></h2>
+      <div class="divider" style="margin:0 auto 60px;"></div>
+    </div>
+    <div class="contact-grid fade-up">
+      <div class="contact-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div class="contact-label">Адрес</div>
+        <div class="contact-value">г. Алматы</div>
+      </div>
+      <div class="contact-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.82-.82a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div class="contact-label">Телефон</div>
+        <div class="contact-value">+7 (XXX) XXX-XX-XX</div>
+      </div>
+      <div class="contact-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <div class="contact-label">Instagram</div>
+        <div class="contact-value">@cyberzone_kz</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">CYBER<span>ZONE</span></div>
+  <div class="footer-copy">© 2025 CyberZone · Алматы · Все права защищены</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Cursor trail
+  const trail = [];
+  for (let i = 0; i < 5; i++) {
+    const d = document.createElement('div');
+    d.style.cssText = `position:fixed;width:${5-i}px;height:${5-i}px;background:rgba(232,0,28,${0.55-i*0.1});border-radius:50%;pointer-events:none;z-index:99997;transition:left 0.${i+1}s ease,top 0.${i+1}s ease;`;
+    document.body.appendChild(d);
+    trail.push(d);
+  }
+  document.addEventListener('mousemove', e => {
+    trail.forEach((d, i) => {
+      setTimeout(() => {
+        d.style.left = (e.clientX - 2) + 'px';
+        d.style.top = (e.clientY - 2) + 'px';
+      }, i * 35);
+    });
+  });
+</script>
+</body>
+</html>
